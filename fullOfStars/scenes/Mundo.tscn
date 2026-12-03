@@ -406,26 +406,12 @@ override_selected_font_color = false
 position = Vector2( 140.143, 71.755 )
 texture = ExtResource( 30 )
 
-[node name="WindowDialog" type="WindowDialog" parent="CanvasLayer" index="2"]
+[node name="WindowDialog" type="Window" parent="CanvasLayer" index="2"]
 
-editor/display_folded = true
 visible = false
-anchor_left = 0.0
-anchor_top = 0.0
-anchor_right = 0.0
-anchor_bottom = 0.0
-margin_left = 211.0
-margin_top = 151.0
-margin_right = 363.0
-margin_bottom = 244.0
-rect_pivot_offset = Vector2( 0, 0 )
-mouse_filter = 0
-mouse_default_cursor_shape = 0
-size_flags_horizontal = 1
-size_flags_vertical = 1
-popup_exclusive = false
-window_title = ""
-resizable = false
+position = Vector2i( 211, 151 )
+size = Vector2i( 152, 93 )
+unresizable = true
 
 [node name="ItemList" type="ItemList" parent="CanvasLayer/WindowDialog" index="1"]
 
@@ -433,12 +419,11 @@ anchor_left = 0.0
 anchor_top = 0.0
 anchor_right = 0.0
 anchor_bottom = 0.0
-margin_left = 7.0
-margin_top = 6.0
-margin_right = 148.0
-margin_bottom = 87.0
-rect_pivot_offset = Vector2( 0, 0 )
-rect_clip_content = true
+offset_left = 7.0
+offset_top = 6.0
+offset_right = 148.0
+offset_bottom = 87.0
+clip_contents = true
 focus_mode = 2
 mouse_filter = 0
 mouse_default_cursor_shape = 0
@@ -516,5 +501,7 @@ __meta__ = {
 [connection signal="body_entered" from="PickUp_Food2" to="PickUp_Food2" method="_on_Area2D_body_entered"]
 
 [connection signal="body_entered" from="TeleportCave" to="TeleportCave" method="_on_TeleportCave_body_entered"]
+
+[connection signal="close_requested" from="CanvasLayer/WindowDialog" to="CanvasLayer/WindowDialog" method="hide"]
 
 

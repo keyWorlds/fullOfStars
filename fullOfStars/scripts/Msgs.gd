@@ -1,16 +1,10 @@
 extends CanvasLayer
 
 # Para GUI
-onready var nodoVida
-var nodoLabelInfo
-var puntosVida
+@onready var nodoLabelInfo: RichTextLabel = $EstadoLabel
 
 func _ready():
-	
-	nodoLabelInfo = get_node("../CanvasLayer/EstadoLabel")
 	cambiarTexto("Un claro del bosque... ¿un nuevo refugio?")
-	pass
 
-func cambiarTexto (nuevoTexto):
+func cambiarTexto(nuevoTexto: String) -> void:
 	nodoLabelInfo.text = nuevoTexto
-	pass

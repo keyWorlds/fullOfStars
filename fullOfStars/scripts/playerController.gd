@@ -1,39 +1,26 @@
-extends KinematicBody2D
+extends CharacterBody2D
 
 # Movimiento
-var movimiento
-var velocidad
+var movimiento: Vector2 = Vector2.ZERO
+var velocidad: float = 50.0
 # Animaciones
-onready var sprite
+@onready var sprite: AnimatedSprite2D = $AnimatedSprite
 var animacion
 var animacionEstatica
-# Interactuando con la hoguera
-onready var nodoHoguera
-
 var puntosVida
 var inventarioFood
 
-onready var menu
+@onready var menu: Window = get_node_or_null("../CanvasLayer/WindowDialog") as Window
 
 func _ready():
-	movimiento = Vector2()
-	velocidad = 50
-	
 	animacion = "idle_abajo"
 	animacionEstatica = "idle_abajo"
-	nodoHoguera = get_node("../Bonfire")
-	sprite = get_node("AnimatedSprite")
 	
 	inventarioFood = 0
 	puntosVida = 10
 	
-	menu = get_node("../CanvasLayer/WindowDialog")
-	
-	set_physics_process(true)
-	
-	pass
-
-func _physics_process(delta):
+func _physics_process(_delta: float) -> void:
+	movimiento = Vector2.ZERO
 	
 	if Input.is_action_pressed("ui_left") and !is_on_wall():
 		movimiento.x = -velocidad
@@ -56,16 +43,15 @@ func _physics_process(delta):
 		movimiento.y = 0
 		animacion = animacionEstatica
 
-	if Input.is_key_pressed(KEY_I):
+	if Input.is_key_pressed(KEY_I) and menu != null:
 		menu.popup()
 		menu.get_node("ItemList").clear()
-		menu.get_node("ItemList").add_item("Alimentos: " + String(inventarioFood))
-		menu.get_node("ItemList").add_item("Puntos de vida: " + String(puntosVida))
+		menu.get_node("ItemList").add_item("Alimentos: " + str(inventarioFood))
+		menu.get_node("ItemList").add_item("Puntos de vida: " + str(puntosVida))
 
 	sprite.play(animacion)
-	move_and_slide(movimiento)
-	
-	pass
+	velocity = movimiento
+	move_and_slide()
 
 func setAnimacion(direccion):
 	var animacionElegida
